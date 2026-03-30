@@ -1,0 +1,99 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1rem;
+  background: #f5f5f5;
+  min-height: 100vh;
+  color: #1a1a1a;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: 0.1em;
+  color: #333;
+}
+
+#status {
+  font-size: 1.2rem;
+  font-weight: 600;
+  min-height: 1.5em;
+  color: #444;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 0;
+  border: 3px solid #333;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #333;
+  cursor: pointer;
+  color: #1a1a1a;
+  transition: background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hover effect only on empty cells in an active game */
+.cell:empty:hover {
+  background: #e8f4fd;
+}
+
+/* Occupied cells — no pointer, no hover */
+.cell:not(:empty) {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* X mark color */
+.cell:not(:empty):first-letter {
+  color: #e63946;
+}
+
+/* Game-over state — disable all cell interaction */
+#board.game-over .cell {
+  pointer-events: none;
+  cursor: default;
+}
+
+#board.game-over .cell:empty:hover {
+  background: #fff;
+}
+
+#new-game {
+  padding: 0.6rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#new-game:hover {
+  background: #1d4ed8;
+}
+
+#new-game:active {
+  background: #1e40af;
+}
